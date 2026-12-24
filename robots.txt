@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elmohandes-insulation.github.io/mohandes-digital-site/sitemap.xml
+Sitemap: https://elmohandes-insulation.github.io/vyro/sitemap.xml
