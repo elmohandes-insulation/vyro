@@ -25,8 +25,45 @@
 <meta name="twitter:image" content="https://elmohandes-insulation.github.io/vyro/assets/img/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0B'/%3E%3Cpath d='M12 16h11l9 16 9-16h11L36 50H28Z' fill='%239BE018'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<script>
+/* شاشة الافتتاح: تظهر مرة واحدة في الجلسة، ولو حصل أي خطأ الصفحة تفتح عادي */
+(function(){
+  try{
+    var d=document.documentElement,k='vyroSplashOn';
+    if(sessionStorage.getItem(k))return;
+    sessionStorage.setItem(k,'1');
+    d.className=d.className?d.className+' splash-on':'splash-on';
+    var mq=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+    var reduce=!!(mq&&mq.matches);
+    var hold=reduce?280:1250,fade=reduce?0:450;
+    function off(){
+      var s=document.getElementById('vyro-splash');
+      if(!s)return;
+      s.className='done';
+      setTimeout(function(){
+        if(s.parentNode)s.parentNode.removeChild(s);
+        d.className=d.className.replace(/\s*splash-on/g,'');
+      },fade+40);
+    }
+    setTimeout(off,hold+fade+700);
+    document.addEventListener('DOMContentLoaded',function(){setTimeout(off,hold);});
+  }catch(e){
+    document.documentElement.className=document.documentElement.className.replace(/\s*splash-on/g,'');
+  }
+})();
+</script>
+
 </head>
 <body>
+
+<div id="vyro-splash" role="presentation" aria-hidden="true">
+  <div class="sp">
+    <svg class="sp-mark" viewBox="0 0 64 64" aria-hidden="true"><path class="m-a" d="M0 3H20L32 30L22 63Z"/><path class="m-b" d="M32 30L44 3H64L42 63H22Z"/></svg>
+    <div class="sp-word">VYRO</div>
+    <span class="sp-rule"></span>
+    <div class="sp-tag">وكالة تسويق إبداعية</div>
+  </div>
+</div>
 
 <a class="skip" href="#main">تخطي للمحتوى</a>
 
@@ -255,3 +292,4 @@
 <script src="script.js"></script>
 </body>
 </html>
+
